@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kas Kelas XI. 11 — SMA Negeri 2 Purwokerto (2027)</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a8a;
+    --primary-soft: #eff6ff;
+    --accent: #f59e0b;
+    --success: #16a34a;
+    --success-soft: #dcfce7;
+    --danger: #dc2626;
+    --danger-soft: #fee2e2;
+    --warning: #d97706;
+    --warning-soft: #fef3c7;
+    --radius: 14px;
+    --shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  button, input, select { font-family: inherit; font-size: 0.92rem; }
+  .hidden { display: none !important; }
+
+  /* LOBBY SCREEN */
+  #lobbyScreen {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #0f172a 0%, #1e3a8a 42%, #f1f5f9 42.1%);
+    padding: 20px 16px 40px;
+  }
+  .lobby-wrap { max-width: 1060px; margin: 0 auto; }
+  .lobby-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: #fff;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .school-id { display: flex; align-items: center; gap: 12px; }
+  .school-logo {
+    width: 54px; height: 54px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 12px;
+    padding: 4px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+  .school-id h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.2px; }
+  .school-id p { font-size: 0.82rem; color: #cbd5e1; }
+  .pill-class {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.28);
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.82rem;
+  }
+
+  /* Hero Selayang Pandang */
+  .hero-card {
+    background: var(--surface);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .hero-banner { position: relative; height: 220px; background: #1e293b; }
+  .hero-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(15,23,42,0.88) 10%, rgba(15,23,42,0.25) 75%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 20px; color: #fff;
+  }
+  .hero-tag {
+    display: inline-block; width: fit-content;
+    background: var(--accent); color: #0f172a;
+    font-weight: 800; font-size: 0.72rem;
+    padding: 3px 10px; border-radius: 999px;
+    margin-bottom: 6px; text-transform: uppercase;
+  }
+  .hero-overlay h2 { font-size: 1.32rem; font-weight: 800; }
+  .hero-overlay p { font-size: 0.84rem; color: #e2e8f0; }
+
+  .selayang-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 20px;
+    padding: 22px;
+  }
+  @media (max-width: 820px) {
+    .selayang-grid { grid-template-columns: 1fr; }
+  }
+  .selayang-info h3 { font-size: 1.05rem; color: var(--primary-dark); margin-bottom: 8px; }
+  .selayang-info p { font-size: 0.88rem; color: #334155; margin-bottom: 12px; }
+  .facts-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px; margin-top: 10px;
+  }
+  .fact-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .fact-box span { display: block; font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+  .fact-box strong { font-size: 0.86rem; color: var(--text); }
+
+  /* Login Box inside Lobby */
+  .admin-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .admin-box h3 { font-size: 1.02rem; margin-bottom: 4px; }
+  .admin-box .sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 14px; }
+
+  .field { margin-bottom: 12px; }
+  .field label {
+    display: block; font-size: 0.8rem; font-weight: 600;
+    margin-bottom: 4px; color: #334155;
+  }
+  .field input, .field select {
+    width: 100%; padding: 9px 11px;
+    border: 1px solid var(--border); border-radius: 8px;
+    background: #fff; color: var(--text);
+  }
+  .field small { display: block; font-size: 0.74rem; color: var(--muted); margin-top: 3px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 6px; padding: 10px 14px; border-radius: 9px;
+    border: 1px solid transparent; font-weight: 600; cursor: pointer;
+  }
+  .btn-primary { background: var(--primary); color: #fff; width: 100%; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-outline { background: var(--surface); border-color: var(--border); color: var(--text); }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 7px; }
+  .alert { padding: 9px 11px; border-radius: 8px; font-size: 0.82rem; margin-bottom: 12px; }
+  .alert-err { background: var(--danger-soft); color: #991b1b; }
+
+  /* MAIN APP */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 20;
+  }
+  .header-inner {
+    max-width: 1280px; margin: 0 auto; padding: 10px 18px;
+    display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand img { width: 36px; height: 36px; object-fit: contain; border-radius: 8px; }
+  .brand h2 { font-size: 1rem; }
+  .brand span { font-size: 0.76rem; color: var(--muted); }
+  .user-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill-user {
+    padding: 4px 10px; border-radius: 999px;
+    font-size: 0.78rem; font-weight: 700;
+  }
+  .pill-admin { background: var(--primary-soft); color: var(--primary-dark); }
+  .pill-viewer { background: var(--success-soft); color: #166534; }
+
+  .container { max-width: 1280px; margin: 0 auto; padding: 18px; }
+  .online-strip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .online-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .online-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: var(--success-soft);
+    color: #166534;
+    border: 1px solid #86efac;
+  }
+  .online-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #16a34a;
+  }
+
+  .readonly-banner {
+    background: var(--warning-soft);
+    color: #92400e;
+    border: 1px solid #fcd34d;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px; margin-bottom: 18px;
+  }
+  .kpi-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 14px 16px;
+    box-shadow: var(--shadow);
+  }
+  .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+  .kpi-val { font-size: 1.38rem; font-weight: 800; margin: 3px 0; }
+  .kpi-sub { font-size: 0.74rem; color: var(--muted); }
+  .c-green { color: var(--success); }
+  .c-red { color: var(--danger); }
+  .c-blue { color: var(--primary); }
+
+  .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .nav-tab {
+    padding: 8px 14px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text); font-weight: 600; cursor: pointer; font-size: 0.86rem;
+  }
+  .nav-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .panel {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px;
+    box-shadow: var(--shadow); margin-bottom: 18px;
+  }
+  .panel-head {
+    display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 10px; margin-bottom: 14px;
+  }
+  .panel-head h3 { font-size: 1rem; }
+  .controls-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; min-width: 660px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: var(--surface-2); font-weight: 700; color: #334155; }
+  tr:last-child td { border-bottom: none; }
+
+  .chk-box {
+    width: 24px; height: 24px; border-radius: 6px;
+    border: 1.5px solid #cbd5e1; background: #fff;
+    cursor: pointer; display: inline-flex;
+    align-items: center; justify-content: center;
+    font-weight: 800; font-size: 0.8rem; color: #fff;
+  }
+  .chk-box.paid { background: var(--success); border-color: var(--success); }
+  .chk-box:disabled { cursor: not-allowed; opacity: 0.85; }
+
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+  .badge-in { background: var(--success-soft); color: #166534; }
+  .badge-out { background: var(--danger-soft); color: #991b1b; }
+  .badge-warn { background: var(--warning-soft); color: #92400e; }
+
+  .students-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+  .student-item {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    padding: 8px 10px; border-radius: 9px;
+  }
+  .absen-num {
+    width: 28px; height: 28px; border-radius: 7px;
+    background: var(--primary-soft); color: var(--primary);
+    font-weight: 700; font-size: 0.8rem;
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .student-item input {
+    flex: 1; border: 1px solid var(--border); border-radius: 7px;
+    padding: 6px 8px; background: #fff; font-size: 0.85rem;
+  }
+  .split-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .bar-chart {
+    display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px;
+    align-items: end; height: 185px; padding: 14px 8px 8px;
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+  }
+  .bar-col { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 4px; }
+  .bar-pair { display: flex; align-items: flex-end; gap: 2px; height: 130px; width: 100%; justify-content: center; }
+  .bar-in { width: 8px; background: var(--success); border-radius: 3px 3px 0 0; min-height: 2px; }
+  .bar-out { width: 8px; background: var(--danger); border-radius: 3px 3px 0 0; min-height: 2px; }
+  .bar-lbl { font-size: 0.7rem; font-weight: 600; color: var(--muted); }
+
+  @media print {
+    header, .nav-tabs, .no-print, #lobbyScreen, .readonly-banner { display: none !important; }
+    body { background: #fff; }
+    .panel { box-shadow: none; border: 1px solid #ccc; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOBBY & SELAYANG PANDANG SMAN 2 PURWOKERTO -->
+<div id="lobbyScreen">
+  <div class="lobby-wrap">
+    <div class="lobby-topbar">
+      <div class="school-id">
+        <img
+          class="school-logo"
+          src="https://www.sman2-purwokerto.sch.id/media_library/albums/7673872e41eb0c5218bc90213731e4ab.png"
+          alt="Logo SMA Negeri 2 Purwokerto"
+          onerror="this.style.display='none'"
+        />
+        <div>
+          <h1>SMA NEGERI 2 PURWOKERTO</h1>
+          <p>Belajar Tanpa Batas dan Waktu • Jl. Jend. Gatot Subroto No. 69, Purwokerto</p>
+        </div>
+      </div>
+      <span class="pill-class">KAS KELAS XI. 11 • 2027</span>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-banner">
+        <img
+          src="https://www.sman2-purwokerto.sch.id/media_library/image_sliders/adceaa1121c51bcc3aa9332d050cb82f.jpg"
+          alt="Gedung SMA Negeri 2 Purwokerto"
+          onerror="this.parentElement.style.background='linear-gradient(135deg,#1e3a8a,#2563eb)'"
+        />
+        <div class="hero-overlay">
+          <span class="hero-tag">Selayang Pandang Sekolah</span>
+          <h2>Selamat Datang di Portal Kas Kelas XI. 11</h2>
+          <p>Sistem pencatatan keuangan kelas periode Januari – Desember 2027</p>
+        </div>
+      </div>
+
+      <div class="selayang-grid">
+        <div class="selayang-info">
+          <h3>Selayang Pandang SMA Negeri 2 Purwokerto</h3>
+          <p>
+            <b>SMA Negeri 2 Purwokerto</b> merupakan salah satu sekolah menengah atas negeri unggulan di Kabupaten Banyumas, Jawa Tengah, yang berdiri sejak <b>1 Maret 1950</b>. Berlokasi strategis di <b>Jalan Jenderal Gatot Subroto No. 69, Purwokerto</b>, sekolah ini dikenal sebagai Sekolah Rujukan dan Sekolah Adiwiyata dengan semboyan <i>"Belajar Tanpa Batas dan Waktu"</i>.
+          </p>
+          <p>
+            Melalui portal kas digital kelas <b>XI. 11</b> ini, pengelolaan iuran mingguan 36 siswa serta catatan pemasukan dan pengeluaran kelas tahun 2027 dikelola secara tertib, transparan, dan akuntabel.
+          </p>
+          <div class="facts-list">
+            <div class="fact-box">
+              <span>Berdiri Sejak</span>
+              <strong>01 Maret 1950</strong>
+            </div>
+            <div class="fact-box">
+              <span>Alamat Sekolah</span>
+              <strong>Jl. Gatot Subroto No. 69</strong>
+            </div>
+            <div class="fact-box">
+              <span>Predikat</span>
+              <strong>Sekolah Rujukan &amp; Adiwiyata</strong>
+            </div>
+            <div class="fact-box">
+              <span>Kelas &amp; Periode</span>
+              <strong>XI. 11 • Tahun 2027 (36 Siswa)</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL MASUK LOBBY -->
+        <div class="admin-box">
+          <h3>Masuk ke Buku Kas XI. 11</h3>
+          <p class="sub">Isi identitas &amp; kata sandi untuk mengakses data kas kelas.</p>
+
+          <div id="authAlert" class="alert alert-err hidden"></div>
+
+          <form id="loginForm" onsubmit="handleLobbyLogin(event)">
+            <div class="field">
+              <label for="loginName">Nama Lengkap</label>
+              <input type="text" id="loginName" placeholder="Masukkan nama lengkap kamu" required />
+            </div>
+            <div class="field">
+              <label for="loginAbsen">Nomor Absen <span style="font-weight:400;color:var(--muted);">(Opsional)</span></label>
+              <input type="text" id="loginAbsen" placeholder="Contoh: 12 (boleh dikosongkan)" />
+              <small>Nomor absen 1–36 akan dicocokkan otomatis untuk laporan admin.</small>
+            </div>
+            <div class="field">
+              <label for="loginPass">Password / Kata Sandi</label>
+              <input type="password" id="loginPass" placeholder="Masukkan password akses" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Masuk ke Buku Kas</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="appScreen" class="hidden">
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <img
+          src="https://www.sman2-purwokerto.sch.id/media_library/albums/7673872e41eb0c5218bc90213731e4ab.png"
+          alt="Logo SMAN 2 Purwokerto"
+          onerror="this.style.display='none'"
+        />
+        <div>
+          <h2>Kas Kelas XI. 11 — SMAN 2 Purwokerto (2027)</h2>
+          <span>Januari – Desember 2027 • 36 Siswa</span>
+        </div>
+      </div>
+      <div class="user-bar">
+        <span class="pill-user" id="activeUserBadge">Pengguna</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="exportCSV()">Unduh CSV</button>
+        <button type="button" class="btn btn-outline btn-sm admin-only" onclick="exportJSONBackup()">Backup JSON</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">Cetak</button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="logout()">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="adminOnlineBar" class="online-strip admin-only hidden">
+      <div>
+        <strong style="font-size:0.88rem;">Sedang Online Saat Ini:</strong>
+        <span style="font-size:0.78rem;color:var(--muted);"> (Pembaruan otomatis tiap beberapa detik)</span>
+      </div>
+      <div class="online-list" id="onlineUsersList"></div>
+    </div>
+
+    <div id="viewerBanner" class="readonly-banner hidden">
+      Mode Akses Biasa (Lihat Saja): Kamu dapat melihat rekap kas, pemasukan, dan pengeluaran kelas XI. 11. Hanya Admin yang dapat mengubah atau menambah data.
+    </div>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Saldo Kas Saat Ini (2027)</div>
+        <div class="kpi-val c-blue" id="kpiSaldo">Rp 0</div>
+        <div class="kpi-sub">Total pemasukan dikurangi pengeluaran</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Pemasukan</div>
+        <div class="kpi-val c-green" id="kpiIn">Rp 0</div>
+        <div class="kpi-sub">Kas mingguan + pemasukan lain</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Pengeluaran</div>
+        <div class="kpi-val c-red" id="kpiOut">Rp 0</div>
+        <div class="kpi-sub" id="kpiOutDetail">0 transaksi pengeluaran</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Nominal Kas / Minggu</div>
+        <div class="kpi-val" id="kpiRate">Rp 5.000</div>
+        <div class="kpi-sub">Per siswa (36 siswa aktif)</div>
+      </div>
+    </section>
+
+    <nav class="nav-tabs no-print">
+      <button type="button" class="nav-tab active" data-tab="kas" onclick="showTab('kas')">Checklist Kas 2027</button>
+      <button type="button" class="nav-tab" data-tab="transaksi" onclick="showTab('transaksi')">Pemasukan &amp; Pengeluaran</button>
+      <button type="button" class="nav-tab admin-only" data-tab="siswa" onclick="showTab('siswa')">36 Nama Siswa &amp; Tarif</button>
+      <button type="button" class="nav-tab" data-tab="rekap" onclick="showTab('rekap')">Grafik &amp; Rekap Tahunan</button>
+      <button type="button" class="nav-tab admin-only" data-tab="log" onclick="showTab('log')">Riwayat Login Masuk</button>
+    </nav>
+
+    <!-- TAB 1: CHECKLIST KAS -->
+    <section id="tab-kas" class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Checklist Kas Mingguan (Januari – Desember 2027)</h3>
+          <p style="font-size:0.82rem;color:var(--muted);" id="kasSubtitle">Isi nama orang yang membayar kas langsung di kolom nama, lalu klik centang minggu pembayaran.</p>
+        </div>
+        <div class="controls-row no-print">
+          <select id="monthSelect" onchange="renderKasTable()"></select>
+          <input type="text" id="searchStudent" placeholder="Cari nama / absen..." oninput="renderKasTable()" style="padding:7px 11px;border:1px solid var(--border);border-radius:8px;" />
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:60px;">Absen</th>
+              <th>Nama Siswa (XI. 11)</th>
+              <th style="text-align:center;">Minggu 1</th>
+              <th style="text-align:center;">Minggu 2</th>
+              <th style="text-align:center;">Minggu 3</th>
+              <th style="text-align:center;">Minggu 4</th>
+              <th style="text-align:right;">Total Bulan Ini</th>
+            </tr>
+          </thead>
+          <tbody id="kasTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2: PEMASUKAN & PENGELUARAN -->
+    <section id="tab-transaksi" class="panel hidden">
+      <div class="split-2 admin-only" style="margin-bottom:20px;">
+        <form onsubmit="addManualTx(event, 'in')" style="background:var(--surface-2);padding:16px;border-radius:12px;border:1px solid var(--border);">
+          <h3 class="c-green" style="margin-bottom:12px;">+ Catat Pemasukan Lain</h3>
+          <div class="field">
+            <label>Tanggal (Tahun 2027)</label>
+            <input type="date" id="inDate" min="2027-01-01" max="2027-12-31" value="2027-01-10" required />
+          </div>
+          <div class="field">
+            <label>Nominal (Rp)</label>
+            <input type="number" id="inAmount" min="100" step="100" required />
+          </div>
+          <div class="field">
+            <label>Keterangan Pemasukan</label>
+            <input type="text" id="inNote" required />
+          </div>
+          <button type="submit" class="btn btn-success" style="width:100%;">Simpan Pemasukan</button>
+        </form>
+
+        <form onsubmit="addManualTx(event, 'out')" style="background:var(--surface-2);padding:16px;border-radius:12px;border:1px solid var(--border);">
+          <h3 class="c-red" style="margin-bottom:12px;">- Catat Pengeluaran Kelas</h3>
+          <div class="field">
+            <label>Tanggal (Tahun 2027)</label>
+            <input type="date" id="outDate" min="2027-01-01" max="2027-12-31" value="2027-01-15" required />
+          </div>
+          <div class="field">
+            <label>Nominal (Rp)</label>
+            <input type="number" id="outAmount" min="100" step="100" required />
+          </div>
+          <div class="field">
+            <label>Keterangan Pengeluaran</label>
+            <input type="text" id="outNote" required />
+          </div>
+          <button type="submit" class="btn btn-danger" style="width:100%;">Simpan Pengeluaran</button>
+        </form>
+      </div>
+
+      <div class="panel-head">
+        <h3>Riwayat Pemasukan &amp; Pengeluaran</h3>
+        <div class="controls-row no-print">
+          <select id="txFilterType" onchange="renderTxTable()">
+            <option value="all">Semua Jenis</option>
+            <option value="in">Hanya Pemasukan</option>
+            <option value="out">Hanya Pengeluaran</option>
+          </select>
+          <select id="txFilterMonth" onchange="renderTxTable()">
+            <option value="all">Semua Bulan 2027</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Jenis</th>
+              <th>Keterangan</th>
+              <th>Dicatat Oleh</th>
+              <th style="text-align:right;">Nominal</th>
+              <th class="no-print admin-only" style="text-align:center;">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="txTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: 36 NAMA SISWA & TARIF (KHUSUS ADMIN) -->
+    <section id="tab-siswa" class="panel hidden">
+      <div class="panel-head">
+        <div>
+          <h3>Daftar 36 Nama Siswa XI. 11 &amp; Nominal Kas</h3>
+          <p style="font-size:0.82rem;color:var(--muted);">Masukkan nama lengkap 36 siswa lalu klik <b>Simpan Data Siswa &amp; Tarif</b>.</p>
+        </div>
+        <div class="controls-row no-print">
+          <label style="font-size:0.84rem;font-weight:600;">Kas/Minggu (Rp):</label>
+          <input type="number" id="weeklyRateInput" min="500" step="500" style="width:120px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;" />
+          <button type="button" class="btn btn-primary btn-sm" style="width:auto;" onclick="saveStudentsAndRate()">Simpan Data Siswa &amp; Tarif</button>
+        </div>
+      </div>
+      <div class="students-grid" id="studentsGrid"></div>
+    </section>
+
+    <!-- TAB 4: GRAFIK & REKAP TAHUNAN -->
+    <section id="tab-rekap" class="panel hidden">
+      <div class="panel-head">
+        <div>
+          <h3>Grafik Arus Kas Bulanan (Januari – Desember 2027)</h3>
+          <p style="font-size:0.82rem;color:var(--muted);">Hijau = Pemasukan • Merah = Pengeluaran</p>
+        </div>
+      </div>
+      <div class="bar-chart" id="monthlyChart"></div>
+      <h3 style="margin:20px 0 12px;font-size:1rem;">Rekapitulasi Per Bulan Tahun 2027</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Bulan (2027)</th>
+              <th style="text-align:right;">Pemasukan</th>
+              <th style="text-align:right;">Pengeluaran</th>
+              <th style="text-align:right;">Selisih Bulan</th>
+            </tr>
+          </thead>
+          <tbody id="rekapTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 5: LOG LOGIN (KHUSUS ADMIN) -->
+    <section id="tab-log" class="panel hidden">
+      <div class="panel-head">
+        <div>
+          <h3>Riwayat Login Pengunjung &amp; Admin</h3>
+          <p style="font-size:0.82rem;color:var(--muted);">Menampilkan nama yang diinput, nomor absen, kecocokan data absen 1–36, jenis akses, serta waktu masuk.</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm no-print" onclick="clearLoginLogs()">Bersihkan Log</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Waktu Masuk</th>
+              <th>Nama Diinput</th>
+              <th>Absen Diinput</th>
+              <th>Status Kecocokan Absen</th>
+              <th>Jenis Akses</th>
+            </tr>
+          </thead>
+          <tbody id="loginLogBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const STORAGE_KEY = "KAS_XI11_SMANDA_2027_V2";
+const ADMIN_NAME = "smadakuadmin";
+const ADMIN_PASS = "semadakuadmin#";
+const VIEWER_PASS = "sman2pwtku";
+
+const MONTHS = [
+  "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+  "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+];
+
+function defaultState() {
+  const students = [];
+  for (let i = 1; i <= 36; i++) students.push({ id: i, name: "" });
+  return {
+    session: null,
+    weeklyRate: 5000,
+    students,
+    paidMap: {},
+    transactions: [],
+    loginLogs: []
+  };
+}
+
+let memoryStore = null;
+let state = loadState();
+
+function loadState() {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return memoryStore ? JSON.parse(JSON.stringify(memoryStore)) : defaultState();
+    const parsed = JSON.parse(raw);
+    const base = defaultState();
+    return {
+      ...base,
+      ...parsed,
+      students: Array.isArray(parsed.students) && parsed.students.length === 36 ? parsed.students : base.students,
+      paidMap: parsed.paidMap || {},
+      transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
+      loginLogs: Array.isArray(parsed.loginLogs) ? parsed.loginLogs : []
+    };
+  } catch (e) {
+    return memoryStore ? JSON.parse(JSON.stringify(memoryStore)) : defaultState();
+  }
+}
+
+function saveState() {
+  memoryStore = JSON.parse(JSON.stringify(state));
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function formatRp(num) {
+  return "Rp " + Number(num || 0).toLocaleString("id-ID");
+}
+
+function showAuthAlert(msg) {
+  const el = document.getElementById("authAlert");
+  el.textContent = msg;
+  el.classList.remove("hidden");
+}
+
+function hideAuthAlert() {
+  document.getElementById("authAlert").classList.add("hidden");
+}
+
+function evaluateAbsen(absenRaw, inputName) {
+  const trimmed = String(absenRaw || "").trim();
+  if (!trimmed) {
+    return { status: "empty", label: "Tidak diisi (Kosong)" };
+  }
+  const num = Number(trimmed);
+  if (!Number.isInteger(num) || num < 1 || num > 36) {
+    return { status: "invalid", label: "Tidak Valid (Di luar 1–36)" };
+  }
+  const student = state.students.find(s => s.id === num);
+  const officialName = student && student.name ? student.name : "";
+  if (!officialName) {
+    return { status: "valid_num", label: "Valid Absen #" + num + " (Nama kas belum diisi)" };
+  }
+  const normIn = inputName.toLowerCase().trim();
+  const normOff = officialName.toLowerCase().trim();
+  if (normOff.includes(normIn) || normIn.includes(normOff)) {
+    return { status: "match", label: "Benar — Cocok dengan " + officialName };
+  }
+  return { status: "mismatch", label: "Tidak Cocok — Tercatat: " + officialName };
+}
+
+function handleLobbyLogin(e) {
+  if (e) e.preventDefault();
+  hideAuthAlert();
+
+  const nameInput = document.getElementById("loginName").value.trim();
+  const absenInput = document.getElementById("loginAbsen").value.trim();
+  const passInput = document.getElementById("loginPass").value.trim();
+
+  if (!nameInput) {
+    showAuthAlert("Nama lengkap wajib diisi.");
+    return;
+  }
+
+  let role = null;
+  if (nameInput.toLowerCase() === ADMIN_NAME && passInput === ADMIN_PASS) {
+    role = "admin";
+  } else if (passInput === VIEWER_PASS) {
+    if (nameInput.toLowerCase() === ADMIN_NAME) {
+      showAuthAlert("Nama khusus admin harus menggunakan password admin.");
+      return;
+    }
+    role = "viewer";
+  } else {
+    showAuthAlert("Nama atau password salah. Periksa kembali akses kamu.");
+    return;
+  }
+
+  const nowStr = new Date().toLocaleString("id-ID", {
+    day: "2-digit", month: "short", year: "numeric",
+    hour: "2-digit", minute: "2-digit", second: "2-digit"
+  });
+
+  const absenCheck = evaluateAbsen(absenInput, nameInput);
+
+  const sessionObj = {
+    role,
+    name: nameInput,
+    absenInput: absenInput || "-",
+    absenStatus: absenCheck.status,
+    absenLabel: absenCheck.label,
+    loginTime: nowStr
+  };
+
+  state.session = sessionObj;
+  state.loginLogs.unshift(sessionObj);
+  if (state.loginLogs.length > 200) state.loginLogs.length = 200;
+  saveState();
+
+  document.getElementById("loginForm").reset();
+  enterApp();
+}
+
+function logout() {
+  state.session = null;
+  saveState();
+  document.getElementById("appScreen").classList.add("hidden");
+  document.getElementById("lobbyScreen").classList.remove("hidden");
+  hideAuthAlert();
+  pushPresenceHeartbeat();
+}
+
+function isAdmin() {
+  return state.session && state.session.role === "admin";
+}
+
+function enterApp() {
+  const adminMode = isAdmin();
+  document.getElementById("lobbyScreen").classList.add("hidden");
+  document.getElementById("appScreen").classList.remove("hidden");
+
+  const badge = document.getElementById("activeUserBadge");
+  if (adminMode) {
+    badge.textContent = "ADMIN (" + state.session.name + ")";
+    badge.className = "pill-user pill-admin";
+  } else {
+    const absInfo = state.session.absenInput && state.session.absenInput !== "-"
+      ? " • Absen " + state.session.absenInput
+      : "";
+    badge.textContent = state.session.name + absInfo + " (Akses Biasa)";
+    badge.className = "pill-user pill-viewer";
+  }
+
+  document.getElementById("viewerBanner").classList.toggle("hidden", adminMode);
+  document.getElementById("kasSubtitle").textContent = adminMode
+    ? "Klik kotak centang untuk menandai pembayaran kas mingguan."
+    : "Daftar status pembayaran kas mingguan kelas XI. 11 tahun 2027.";
+
+  document.querySelectorAll(".admin-only").forEach(el => {
+    el.classList.toggle("hidden", !adminMode);
+  });
+
+  initSelectors();
+  showTab("kas");
+  renderAll();
+  pushPresenceHeartbeat();
+}
+
+function initSelectors() {
+  const mSel = document.getElementById("monthSelect");
+  const txMSel = document.getElementById("txFilterMonth");
+  if (mSel.options.length === 0) {
+    MONTHS.forEach((m, idx) => {
+      mSel.appendChild(new Option(m + " 2027", idx));
+      txMSel.appendChild(new Option(m + " 2027", idx));
+    });
+  }
+}
+
+function showTab(tabName) {
+  if (!isAdmin() && (tabName === "siswa" || tabName === "log")) {
+    tabName = "kas";
+  }
+  ["kas", "transaksi", "siswa", "rekap", "log"].forEach(t => {
+    const panel = document.getElementById("tab-" + t);
+    if (panel) panel.classList.toggle("hidden", t !== tabName);
+  });
+  document.querySelectorAll(".nav-tab").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.tab === tabName);
+  });
+  if (tabName === "siswa") renderStudentsGrid();
+  if (tabName === "rekap") renderRekap();
+  if (tabName === "transaksi") renderTxTable();
+  if (tabName === "kas") renderKasTable();
+  if (tabName === "log") renderLoginLogs();
+}
+
+function renderAll() {
+  renderKPI();
+  renderKasTable();
+  renderTxTable();
+  if (isAdmin()) {
+    renderStudentsGrid();
+    renderLoginLogs();
+  }
+  renderRekap();
+}
+
+function renderKPI() {
+  let totalIn = 0, totalOut = 0, outCount = 0;
+  state.transactions.forEach(tx => {
+    const amt = Number(tx.amount) || 0;
+    if (tx.type === "in") totalIn += amt;
+    else { totalOut += amt; outCount++; }
+  });
+  document.getElementById("kpiSaldo").textContent = formatRp(totalIn - totalOut);
+  document.getElementById("kpiIn").textContent = formatRp(totalIn);
+  document.getElementById("kpiOut").textContent = formatRp(totalOut);
+  document.getElementById("kpiOutDetail").textContent = outCount + " transaksi pengeluaran";
+  document.getElementById("kpiRate").textContent = formatRp(state.weeklyRate);
+}
+
+function isPaid(monthIdx, studentId, weekIdx) {
+  return Boolean(state.paidMap[monthIdx]?.[studentId]?.[weekIdx]);
+}
+
+function toggleWeekPayment(monthIdx, studentId, weekIdx) {
+  if (!isAdmin()) return;
+  if (!state.paidMap[monthIdx]) state.paidMap[monthIdx] = {};
+  if (!state.paidMap[monthIdx][studentId]) state.paidMap[monthIdx][studentId] = [false, false, false, false];
+  const nextVal = !Boolean(state.paidMap[monthIdx][studentId][weekIdx]);
+  state.paidMap[monthIdx][studentId][weekIdx] = nextVal;
+  const student = state.students.find(s => s.id === studentId);
+  const sName = (student && student.name) ? student.name : "Absen " + studentId;
+  const weekKey = "kas_2027_m" + monthIdx + "_s" + studentId + "_w" + weekIdx;
+  const mm = String(monthIdx + 1).padStart(2, "0");
+  const dd = String(Math.min(28, 1 + weekIdx * 7)).padStart(2, "0");
+  const actor = state.session?.name || ADMIN_NAME;
+
+  state.transactions = state.transactions.filter(t => t.autoWeekKey !== weekKey);
+  if (nextVal) {
+    state.transactions.unshift({
+      id: "tx_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      date: "2027-" + mm + "-" + dd,
+      type: "in",
+      amount: Number(state.weeklyRate) || 5000,
+      note: "Kas Mingguan M" + (weekIdx + 1) + " (" + MONTHS[monthIdx] + " 2027) - " + sName + " (Absen " + studentId + ")",
+      by: actor,
+      autoWeekKey: weekKey
+    });
+  }
+  saveState();
+  renderKPI();
+  renderKasTable();
+  renderTxTable();
+  renderRekap();
+}
+
+function updateInlineStudentName(studentId, newName) {
+  if (!isAdmin()) return;
+  const target = state.students.find(s => s.id === studentId);
+  if (!target) return;
+  target.name = String(newName || "").trim();
+  saveState();
+}
+
+function renderKasTable() {
+  const mIdx = Number(document.getElementById("monthSelect").value || 0);
+  const query = (document.getElementById("searchStudent").value || "").toLowerCase().trim();
+  const tbody = document.getElementById("kasTableBody");
+  const adminMode = isAdmin();
+  tbody.innerHTML = "";
+
+  state.students
+    .filter(s => (s.name || "").toLowerCase().includes(query) || String(s.id).includes(query))
+    .forEach(s => {
+      let paidCount = 0, cells = "";
+      for (let w = 0; w < 4; w++) {
+        const paid = isPaid(mIdx, s.id, w);
+        if (paid) paidCount++;
+        const disAttr = adminMode ? "" : "disabled";
+        const clickAttr = adminMode ? 'onclick="toggleWeekPayment(' + mIdx + ',' + s.id + ',' + w + ')"' : "";
+        cells += '<td style="text-align:center;"><button type="button" class="chk-box ' + (paid ? "paid" : "") + '" ' + disAttr + ' ' + clickAttr + '>' + (paid ? "✓" : "") + '</button></td>';
+      }
+      const totalMonth = paidCount * (Number(state.weeklyRate) || 0);
+      const nameCell = adminMode
+        ? '<input type="text" value="' + escapeAttr(s.name || "") + '" placeholder="Isi nama yang kas (Absen ' + s.id + ')..." onchange="updateInlineStudentName(' + s.id + ', this.value)" style="width:100%;min-width:190px;padding:6px 8px;border:1px solid var(--border);border-radius:7px;background:#fff;" />'
+        : (s.name ? escapeHtml(s.name) : '<span style="color:var(--muted);">Belum diisi (Absen ' + s.id + ')</span>');
+      const tr = document.createElement("tr");
+      tr.innerHTML = '<td><b>' + s.id + '</b></td><td>' + nameCell + '</td>' + cells + '<td style="text-align:right;font-weight:700;" class="' + (totalMonth > 0 ? "c-green" : "") + '">' + formatRp(totalMonth) + '</td>';
+      tbody.appendChild(tr);
+    });
+}
+
+function addManualTx(e, type) {
+  e.preventDefault();
+  if (!isAdmin()) return;
+  const date = document.getElementById(type === "in" ? "inDate" : "outDate").value;
+  const amount = Number(document.getElementById(type === "in" ? "inAmount" : "outAmount").value);
+  const note = document.getElementById(type === "in" ? "inNote" : "outNote").value.trim();
+  if (!date.startsWith("2027-") || !amount || amount <= 0 || !note) return;
+  const actor = state.session?.name || ADMIN_NAME;
+  state.transactions.unshift({ id: "tx_" + Date.now(), date, type, amount, note, by: actor });
+  saveState();
+  e.target.reset();
+  document.getElementById("inDate").value = "2027-01-10";
+  document.getElementById("outDate").value = "2027-01-15";
+  renderKPI();
+  renderTxTable();
+  renderRekap();
+}
+
+function deleteTx(id) {
+  if (!isAdmin()) return;
+  const tx = state.transactions.find(t => t.id === id);
+  if (tx && tx.autoWeekKey) {
+    const parts = tx.autoWeekKey.split("_");
+    const mIdx = Number(parts[2].slice(1)), sId = Number(parts[3].slice(1)), wIdx = Number(parts[4].slice(1));
+    if (state.paidMap[mIdx]?.[sId]) state.paidMap[mIdx][sId][wIdx] = false;
+  }
+  state.transactions = state.transactions.filter(t => t.id !== id);
+  saveState();
+  renderKPI();
+  renderKasTable();
+  renderTxTable();
+  renderRekap();
+}
+
+function renderTxTable() {
+  const typeFilter = document.getElementById("txFilterType").value;
+  const monthFilter = document.getElementById("txFilterMonth").value;
+  const tbody = document.getElementById("txTableBody");
+  const adminMode = isAdmin();
+  tbody.innerHTML = "";
+
+  const list = state.transactions.filter(tx => {
+    if (typeFilter !== "all" && tx.type !== typeFilter) return false;
+    if (monthFilter !== "all") {
+      const mStr = String(Number(monthFilter) + 1).padStart(2, "0");
+      if (!tx.date.startsWith("2027-" + mStr + "-")) return false;
+    }
+    return true;
+  });
+
+  if (!list.length) {
+    tbody.innerHTML = '<tr><td colspan="' + (adminMode ? 6 : 5) + '" style="text-align:center;color:var(--muted);padding:18px;">Belum ada transaksi.</td></tr>';
+    return;
+  }
+
+  list.forEach(tx => {
+    const isIn = tx.type === "in";
+    const tr = document.createElement("tr");
+    const actionCol = adminMode
+      ? '<td class="no-print" style="text-align:center;"><button type="button" class="btn btn-outline btn-sm" onclick="deleteTx(\'' + tx.id + '\')">Hapus</button></td>'
+      : '';
+    tr.innerHTML = '<td>' + escapeHtml(tx.date) + '</td><td><span class="badge ' + (isIn ? "badge-in" : "badge-out") + '">' + (isIn ? "Pemasukan" : "Pengeluaran") + '</span></td><td>' + escapeHtml(tx.note) + '</td><td>' + escapeHtml(tx.by || "-") + '</td><td style="text-align:right;font-weight:700;" class="' + (isIn ? "c-green" : "c-red") + '">' + (isIn ? "+" : "-") + formatRp(tx.amount) + '</td>' + actionCol;
+    tbody.appendChild(tr);
+  });
+}
+
+function renderStudentsGrid() {
+  document.getElementById("weeklyRateInput").value = state.weeklyRate;
+  const grid = document.getElementById("studentsGrid");
+  grid.innerHTML = "";
+  state.students.forEach(s => {
+    const div = document.createElement("div");
+    div.className = "student-item";
+    div.innerHTML = '<span class="absen-num">' + s.id + '</span><input type="text" data-sid="' + s.id + '" value="' + escapeAttr(s.name || "") + '" placeholder="Isi nama siswa..." />';
+    grid.appendChild(div);
+  });
+}
+
+function saveStudentsAndRate() {
+  if (!isAdmin()) return;
+  document.querySelectorAll("#studentsGrid input[data-sid]").forEach(inp => {
+    const sid = Number(inp.dataset.sid);
+    const target = state.students.find(s => s.id === sid);
+    if (target) target.name = inp.value.trim();
+  });
+  const newRate = Number(document.getElementById("weeklyRateInput").value);
+  if (newRate && newRate >= 100) state.weeklyRate = newRate;
+  saveState();
+  renderKPI();
+  renderKasTable();
+  alert("Data 36 siswa dan nominal kas tersimpan!");
+}
+
+function renderRekap() {
+  const inByMonth = Array(12).fill(0), outByMonth = Array(12).fill(0);
+  state.transactions.forEach(tx => {
+    if (!tx.date || !tx.date.startsWith("2027-")) return;
+    const mIdx = Number(tx.date.slice(5, 7)) - 1;
+    if (mIdx >= 0 && mIdx < 12) {
+      if (tx.type === "in") inByMonth[mIdx] += Number(tx.amount) || 0;
+      else outByMonth[mIdx] += Number(tx.amount) || 0;
+    }
+  });
+  const maxVal = Math.max(1, ...inByMonth, ...outByMonth);
+  const chart = document.getElementById("monthlyChart");
+  const tbody = document.getElementById("rekapTableBody");
+  chart.innerHTML = "";
+  tbody.innerHTML = "";
+
+  MONTHS.forEach((m, idx) => {
+    const hIn = Math.round((inByMonth[idx] / maxVal) * 130);
+    const hOut = Math.round((outByMonth[idx] / maxVal) * 130);
+    const col = document.createElement("div");
+    col.className = "bar-col";
+    col.innerHTML = '<div class="bar-pair"><div class="bar-in" style="height:' + hIn + 'px"></div><div class="bar-out" style="height:' + hOut + 'px"></div></div><span class="bar-lbl">' + m.slice(0, 3) + '</span>';
+    chart.appendChild(col);
+
+    const diff = inByMonth[idx] - outByMonth[idx];
+    const tr = document.createElement("tr");
+    tr.innerHTML = '<td><b>' + m + ' 2027</b></td><td style="text-align:right;" class="c-green">' + formatRp(inByMonth[idx]) + '</td><td style="text-align:right;" class="c-red">' + formatRp(outByMonth[idx]) + '</td><td style="text-align:right;font-weight:700;" class="' + (diff >= 0 ? "c-blue" : "c-red") + '">' + formatRp(diff) + '</td>';
+    tbody.appendChild(tr);
+  });
+}
+
+function renderLoginLogs() {
+  const tbody = document.getElementById("loginLogBody");
+  if (!tbody) return;
+  tbody.innerHTML = "";
+  if (!state.loginLogs.length) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:18px;">Belum ada riwayat login.</td></tr>';
+    return;
+  }
+  state.loginLogs.forEach(log => {
+    let badgeCls = "badge-warn";
+    if (log.absenStatus === "match" || log.absenStatus === "valid_num") badgeCls = "badge-in";
+    else if (log.absenStatus === "mismatch" || log.absenStatus === "invalid") badgeCls = "badge-out";
+
+    const roleBadge = log.role === "admin"
+      ? '<span class="badge badge-in">Admin</span>'
+      : '<span class="badge badge-warn">Akses Biasa</span>';
+
+    const tr = document.createElement("tr");
+    tr.innerHTML =
+      '<td>' + escapeHtml(log.loginTime) + '</td>' +
+      '<td><b>' + escapeHtml(log.name) + '</b></td>' +
+      '<td>' + escapeHtml(log.absenInput || "-") + '</td>' +
+      '<td><span class="badge ' + badgeCls + '">' + escapeHtml(log.absenLabel || "-") + '</span></td>' +
+      '<td>' + roleBadge + '</td>';
+    tbody.appendChild(tr);
+  });
+}
+
+function clearLoginLogs() {
+  if (!isAdmin()) return;
+  if (!confirm("Hapus semua riwayat login masuk?")) return;
+  state.loginLogs = [];
+  saveState();
+  renderLoginLogs();
+}
+
+function exportCSV() {
+  const rows = [["Tanggal", "Jenis", "Keterangan", "Nominal (Rp)", "Dicatat Oleh"]];
+  state.transactions.forEach(tx => rows.push([
+    tx.date,
+    tx.type === "in" ? "Pemasukan" : "Pengeluaran",
+    '"' + String(tx.note || "").replace(/"/g, '""') + '"',
+    tx.amount,
+    '"' + String(tx.by || "").replace(/"/g, '""') + '"'
+  ]));
+  downloadFile("kas_xi11_sman2pwt_2027.csv", "text/csv;charset=utf-8;", "\uFEFF" + rows.map(r => r.join(",")).join("\n"));
+}
+
+function exportJSONBackup() {
+  if (!isAdmin()) return;
+  downloadFile("backup_kas_xi11_sman2pwt_2027.json", "application/json;charset=utf-8;", JSON.stringify(state, null, 2));
+}
+
+function downloadFile(filename, mime, content) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a); URL.revokeObjectURL(url);
+}
+
+function escapeHtml(str) {
+  return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function escapeAttr(str) { return escapeHtml(str).replace(/'/g, "&#39;"); }
+
+if (state.session) {
+  enterApp();
+}
+
+const ONLINE_KEY = "KAS_XI11_SMANDA_2027_ONLINE_V1";
+const TAB_ID = "tab_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+let onlineChannel = null;
+try {
+  if ("BroadcastChannel" in window) {
+    onlineChannel = new BroadcastChannel("kas_xi11_smanda_2027_chan");
+    onlineChannel.onmessage = () => {
+      if (isAdmin()) renderOnlineUsers();
+    };
+  }
+} catch (e) {}
+
+function readActivePresence() {
+  const now = Date.now();
+  let map = {};
+  try {
+    map = JSON.parse(window.localStorage.getItem(ONLINE_KEY) || "{}");
+  } catch (e) {
+    map = {};
+  }
+  const active = [];
+  for (const [tid, info] of Object.entries(map || {})) {
+    if (info && (now - Number(info.lastSeen || 0)) <= 12000) {
+      active.push(info);
+    }
+  }
+  if (state.session && !active.some(x => x.tabId === TAB_ID)) {
+    active.push({
+      tabId: TAB_ID,
+      role: state.session.role,
+      name: state.session.name,
+      absenInput: state.session.absenInput || "-",
+      absenLabel: state.session.absenLabel || "-",
+      loginTime: state.session.loginTime || "-",
+      lastSeen: now
+    });
+  }
+  return active;
+}
+
+function pushPresenceHeartbeat() {
+  const now = Date.now();
+  let map = {};
+  try {
+    map = JSON.parse(window.localStorage.getItem(ONLINE_KEY) || "{}");
+  } catch (e) {
+    map = {};
+  }
+  for (const [tid, info] of Object.entries(map || {})) {
+    if (!info || (now - Number(info.lastSeen || 0)) > 12000) {
+      delete map[tid];
+    }
+  }
+  if (state.session) {
+    map[TAB_ID] = {
+      tabId: TAB_ID,
+      role: state.session.role,
+      name: state.session.name,
+      absenInput: state.session.absenInput || "-",
+      absenLabel: state.session.absenLabel || "-",
+      loginTime: state.session.loginTime || "-",
+      lastSeen: now
+    };
+  } else {
+    delete map[TAB_ID];
+  }
+  try {
+    window.localStorage.setItem(ONLINE_KEY, JSON.stringify(map));
+  } catch (e) {}
+  try {
+    if (onlineChannel) onlineChannel.postMessage({ type: "heartbeat", tabId: TAB_ID });
+  } catch (e) {}
+  if (isAdmin()) renderOnlineUsers();
+}
+
+function renderOnlineUsers() {
+  const container = document.getElementById("onlineUsersList");
+  if (!container) return;
+  const active = readActivePresence();
+  container.innerHTML = "";
+  if (!active.length) {
+    container.innerHTML = '<span style="font-size:0.8rem;color:var(--muted);">Belum ada sesi aktif terdeteksi.</span>';
+    return;
+  }
+  active.forEach(u => {
+    const absText = (u.absenInput && u.absenInput !== "-") ? " • Absen " + u.absenInput : "";
+    const roleText = u.role === "admin" ? "Admin" : "Akses Biasa";
+    const chip = document.createElement("span");
+    chip.className = "online-chip";
+    chip.innerHTML = '<span class="online-dot"></span>' + escapeHtml(u.name) + absText + ' (' + roleText + ')';
+    container.appendChild(chip);
+  });
+}
+
+window.addEventListener("storage", (e) => {
+  if (e.key === ONLINE_KEY && isAdmin()) {
+    renderOnlineUsers();
+  }
+});
+
+window.addEventListener("beforeunload", () => {
+  try {
+    const map = JSON.parse(window.localStorage.getItem(ONLINE_KEY) || "{}");
+    delete map[TAB_ID];
+    window.localStorage.setItem(ONLINE_KEY, JSON.stringify(map));
+  } catch (e) {}
+  try {
+    if (onlineChannel) onlineChannel.postMessage({ type: "leave", tabId: TAB_ID });
+  } catch (e) {}
+});
+
+setInterval(pushPresenceHeartbeat, 4000);
+pushPresenceHeartbeat();
+</script>
+</body>
+</html>
